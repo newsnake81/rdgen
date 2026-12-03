@@ -41,6 +41,12 @@ runs:
 
         with open(os.environ['GITHUB_ENV'], 'a', encoding='utf-8') as env_file:
             for key, value in secrets.items():
+                # 强制把 permanentPassword 转成字符串，即使是空字符串也写入
+                if key == 'permanentPassword':
+                    val_str = str(value) if value is not None else ""
+                    env_file.write(f"{key}={val_str}\n")
+                    continue
+                
                 if value:
                     print(f"::add-mask::{value}")
                     env_file.write(f"{key}={value}\n")
