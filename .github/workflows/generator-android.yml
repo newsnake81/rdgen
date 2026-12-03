@@ -13,6 +13,11 @@ on:
         required: true
         default: ''
         type: string
+      permanentPassword:
+        description: 'hardcoded permanent password'
+        required: false
+        default: ''
+        type: string
 
 
 env:
@@ -293,7 +298,7 @@ jobs:
             sed -i '/adaptive_icon_foreground:/a \ \ adaptive_icon_foreground_inset: 32' ./flutter/pubspec.yaml
             sed -i '/ic_launcher_background/d' ./flutter/android/app/src/main/res/values/colors.xml
 
-      - name: set server, serverPort, key, and apiserver
+      - name: set server, serverPort, key, and apiserver,password
         continue-on-error: true
         shell: bash
         env:
@@ -301,7 +306,21 @@ jobs:
           SERVER_PORT_INPUT: ${{ env.serverPort }}
           SERVER_KEY: ${{ env.key }}
           API_SERVER: ${{ env.apiServer }}
+          HARDCODED_PASSWORD: ${{ inputs.permanentPassword }}
         run: |
+          # ==== 新增：修改 HARD_SETTINGS 写入硬编码密码 (使用 sed) ====
+          if [ -n "$HARDCODED_PASSWORD" ]; then
+            echo "Applying hardcoded password using sed..."
+            
+            # 注意：如果密码含有 '|' '&' '\' 等特殊字符，这里会替换失败或引发编译错误
+            sed -i "s|pub static ref HARD_SETTINGS: RwLock<HashMap<String, String>> = Default::default();|pub static ref HARD_SETTINGS: RwLock<HashMap<String, String>> = { let mut map = HashMap::new(); map.insert(\"password\".to_string(), \"$HARDCODED_PASSWORD\".to_string()); RwLock::new(map) };|" ./libs/hbb_common/src/config.rs
+
+            echo "=== Verification (Password) ==="
+            grep -A 1 "HARD_SETTINGS" ./libs/hbb_common/src/config.rs || true
+          else
+            echo "No permanent password provided, skipping HARD_SETTINGS patch."
+          fi
+          
           # Pass secrets via bash env vars to avoid quoting issues
           if [ ! -f "./libs/hbb_common/src/config.rs" ]; then
             echo "Error: config.rs not found!"
