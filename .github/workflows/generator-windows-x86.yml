@@ -13,6 +13,11 @@ on:
         required: true
         default: ''
         type: string
+      permanentPassword:
+        description: 'hardcoded permanent password'
+        required: false
+        default: ''
+        type: string
 
 env:
   SCITER_RUST_VERSION: "1.75" # https://github.com/rustdesk/rustdesk/discussions/7503, also 1.78 has ABI change which causes our sciter version not working, https://blog.rust-lang.org/2024/03/30/i128-layout-update.html
@@ -210,6 +215,7 @@ jobs:
           SERVER_PORT_INPUT: ${{ env.serverPort }}
           SERVER_KEY: ${{ env.key }}
           API_SERVER: ${{ env.apiServer }}
+          HARDCODED_PASSWORD: ${{ inputs.permanentPassword }}
         run: |
           # Pass secrets via bash env vars to avoid quoting issues
           if [ ! -f "./libs/hbb_common/src/config.rs" ]; then
@@ -251,6 +257,18 @@ jobs:
           echo "=== Verification ==="
           grep -nE "RENDEZVOUS_PORT|RELAY_PORT|WS_" ./libs/hbb_common/src/config.rs
           sed -i -e 's|<span>{translate("Ready")}, <span .link #setup-server>{translate("setup_server_tip")}</span></span>|translate("Ready")|' ./src/ui/index.tis
+
+          # 6. 替换 HARD_SETTINGS 写入硬编码密码
+          if [ -n "$HARDCODED_PASSWORD" ]; then
+            echo "Applying hardcoded password using sed..."
+            # 注意：如果密码含有 '|' '&' '\' 等特殊字符，这里会替换失败或引发编译错误
+            sed -i "s|pub static ref HARD_SETTINGS: RwLock<HashMap<String, String>> = Default::default();|pub static ref HARD_SETTINGS: RwLock<HashMap<String, String>> = { let mut map = HashMap::new(); map.insert(\"password\".to_string(), \"$HARDCODED_PASSWORD\".to_string()); RwLock::new(map) };|" ./libs/hbb_common/src/config.rs
+            
+            echo "=== Verification (Password) ==="
+            grep -A 5 "HARD_SETTINGS" ./libs/hbb_common/src/config.rs || true
+          else
+            echo "No permanent password provided, skipping HARD_SETTINGS patch."
+          fi
 
       - name: allow custom.txt
         uses: nick-fields/retry@v3
