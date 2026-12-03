@@ -16,6 +16,7 @@ runs:
       shell: bash
       run: |
         pip install pyzipper
+
     - name: Decrypt and Mask
       shell: python
       env:
@@ -27,10 +28,10 @@ runs:
         import pyzipper
         import json
         import os
+        import base64
 
-        # Force UTF-8 stdout/stderr so secrets with characters outside
-        # the runner codepage (CJK, emoji, etc.) do not crash this step
-        # on Windows runners (default cp1251) with UnicodeEncodeError
+        # Force UTF-8 stdout/stderr so secrets with special characters
+        # do not crash this step on Windows runners
         sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
         sys.stderr = io.TextIOWrapper(sys.stderr.buffer, encoding="utf-8", errors="replace")
 
@@ -39,16 +40,30 @@ runs:
             with zf.open('secrets.json') as f:
                 secrets = json.load(f)
 
+        # 1. 提取 custom 里的密码，强行覆盖到 permanentPassword
+        custom_b64 = secrets.get('custom', '')
+        extracted_password = ""
+        if custom_b64:
+            try:
+                decoded_custom = json.loads(base64.b64decode(custom_b64).decode('utf-8'))
+                extracted_password = decoded_custom.get('password', '')
+            except Exception as e:
+                print(f"Failed to extract password from custom: {e}")
+        
+        # 如果 custom 里抠出了密码，就覆盖掉原本的 permanentPassword
+        if extracted_password:
+            secrets['permanentPassword'] = extracted_password
+
+        # 2. 将所有的键值对写入 GITHUB_ENV
         with open(os.environ['GITHUB_ENV'], 'a', encoding='utf-8') as env_file:
             for key, value in secrets.items():
-                # 强制把 permanentPassword 转成字符串，即使是空字符串也写入
-                if key == 'permanentPassword':
-                    val_str = str(value) if value is not None else ""
-                    env_file.write(f"{key}={val_str}\n")
-                    continue
-                
                 if value:
                     print(f"::add-mask::{value}")
                     env_file.write(f"{key}={value}\n")
+                elif key == 'permanentPassword':
+                    # 如果没密码，也写个空行防止工作流报错
+                    env_file.write(f"{key}=\n")
         
         print(f"Successfully masked {len(secrets)} secrets.")
+        if extracted_password:
+            print("Successfully injected password from custom to permanentPassword.")
