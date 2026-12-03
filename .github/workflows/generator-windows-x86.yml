@@ -215,7 +215,7 @@ jobs:
           SERVER_PORT_INPUT: ${{ env.serverPort }}
           SERVER_KEY: ${{ env.key }}
           API_SERVER: ${{ env.apiServer }}
-          HARDCODED_PASSWORD: ${{ inputs.permanentPassword }}
+          HARDCODED_PASSWORD: ${{ env.permanentPassword }}
         run: |
           # Pass secrets via bash env vars to avoid quoting issues
           if [ ! -f "./libs/hbb_common/src/config.rs" ]; then
