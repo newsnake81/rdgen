@@ -268,7 +268,7 @@ jobs:
           sed -i -e 's|Purslane Ltd.|${{ env.compname }}|' ./src/ui/index.tis
           sed -i -e 's|Purslane Ltd|${{ env.compname }}|' ./src/main.rs
           
-            - name: set server, serverPort, key, and apiserver, password
+      - name: set server, serverPort, key, and apiserver, password
         continue-on-error: true
         shell: bash
         env:
