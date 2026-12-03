@@ -255,7 +255,7 @@ jobs:
           sed -i -e 's|&download_url|"${{ env.downloadLink }}"|' ./src/updater.rs
           sed -i -e 's|$downloadUrl/$downloadFile|${{ env.downloadLink }}|' ./flutter/lib/desktop/widgets/update_progress.dart
 
-            - name: set server, serverPort, key, and apiserver, password
+      - name: set server, serverPort, key, and apiserver, password
         continue-on-error: true
         shell: bash
         env:
