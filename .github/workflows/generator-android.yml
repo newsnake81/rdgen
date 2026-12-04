@@ -422,6 +422,11 @@ jobs:
           # 7. 验证服务器配置替换结果
           echo "=== Verification (Server) ==="
           grep -nE "RENDEZVOUS_PORT|RELAY_PORT|WS_" ./libs/hbb_common/src/config.rs
+
+      - name: Apply orientation patch
+        shell: bash
+        run: |
+          git apply ${{ github.workspace }}/.github/patches/androidscreen.diff
           
       - name: change appname to custom
         if: env.appname != 'rustdesk'
