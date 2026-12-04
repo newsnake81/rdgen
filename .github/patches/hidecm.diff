@@ -1,8 +1,8 @@
 diff --git a/flutter/lib/main.dart b/flutter/lib/main.dart
-index 5f234cb69..fdf613461 100644
+index 5f234cb69..000000000 100644
 --- a/flutter/lib/main.dart
 +++ b/flutter/lib/main.dart
-@@ -284,20 +284,13 @@ void runMultiWindow(
+@@ -284,69 +284,31 @@
  
  void runConnectionManagerScreen() async {
    await initEnv(kAppTypeConnectionManager);
@@ -19,13 +19,63 @@ index 5f234cb69..fdf613461 100644
 -    await showCmWindow(isStartup: true);
 -  }
 +  _runApp('', const DesktopServerPage(), MyTheme.currentThemeMode());
-+  
-+  // 强制隐藏，不再依赖配置读取
++  // 强制设置为隐藏
 +  gFFI.serverModel.hideCm = true;
 +  await hideCmWindow(isStartup: true);
-+  
    setResizable(false);
 -  // Start the uni links handler and redirect links to Native, not for Flutter.
    listenUniLinks(handleByFlutter: false);
+ }
+ 
+ bool _isCmReadyToShow = false;
+ 
+ showCmWindow({bool isStartup = false}) async {
+-  if (isStartup) {
+-    WindowOptions windowOptions = getHiddenTitleBarWindowOptions(
+-        size: kConnectionManagerWindowSizeClosedChat, alwaysOnTop: true);
+-    await windowManager.waitUntilReadyToShow(windowOptions, null);
+-    bind.mainHideDock();
+-    await Future.wait([
+-      windowManager.show(),
+-      windowManager.focus(),
+-      windowManager.setOpacity(1)
+-    ]);
+-    // ensure initial window size to be changed
+-    await windowManager.setSizeAlignment(
+-        kConnectionManagerWindowSizeClosedChat, Alignment.topRight);
+-    _isCmReadyToShow = true;
+-  } else if (_isCmReadyToShow) {
+-    if (await windowManager.getOpacity() != 1) {
+-      await windowManager.setOpacity(1);
+-      await windowManager.focus();
+-      await windowManager.minimize(); //needed
+-      await windowManager.setSizeAlignment(
+-          kConnectionManagerWindowSizeClosedChat, Alignment.topRight);
+-      windowOnTop(null);
+-    }
+-  }
++  // 完全禁止显示 CM 窗口
++  return;
+ }
+ 
+ hideCmWindow({bool isStartup = false}) async {
+   if (isStartup) {
+     WindowOptions windowOptions = getHiddenTitleBarWindowOptions(
+         size: kConnectionManagerWindowSizeClosedChat);
+-    windowManager.setOpacity(0);
+     await windowManager.waitUntilReadyToShow(windowOptions, null);
+     bind.mainHideDock();
+-    await windowManager.minimize();
+     await windowManager.hide();
+     _isCmReadyToShow = true;
+   } else if (_isCmReadyToShow) {
+-    if (await windowManager.getOpacity() != 0) {
+-      await windowManager.setOpacity(0);
+-      bind.mainHideDock();
+-      await windowManager.minimize();
+-      await windowManager.hide();
+-    }
++    await windowManager.hide();
+   }
  }
  
