@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RustDesk Custom Client Builder</title>
+    <title>RustDesk 自定义客户端构建器</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
     <style>
@@ -22,8 +22,6 @@
             padding: 20px;
             max-width: 1200px;
         }
-        /* Two-column section grid. Wide sections (Visual, Other) span both
-           columns, so a tall card can no longer stretch a short neighbour. */
         .sections {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -47,7 +45,6 @@
                 grid-column: auto;
             }
         }
-        /* Internal splits for the wide Visual and Other sections. */
         .split-grid {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -70,7 +67,6 @@
             .visual-grid {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
             }
-            /* Keep the preview readable instead of leaving a half-row hole. */
             .visual-grid > .visual-pane:last-child {
                 grid-column: 1 / -1;
             }
@@ -152,7 +148,6 @@
             color: white;
             transform: translate(-50%, -50%);
         }
-
         .text-32 {
             font-size: 0.5em;
             font-weight: bold;
@@ -310,7 +305,6 @@
             font-size: 12px;
             line-height: 1.45;
         }
-        /* Advanced settings key picker (Default / Override textareas). */
         .adv-toolbar {
             display: flex;
             flex-wrap: wrap;
@@ -503,22 +497,20 @@
         .adv-boxes .hint {
             margin-left: 4px;
         }
-        .save-load-section-container { /* New container for fixed positioning */
+        .save-load-section-container {
             position: fixed;
-            top: 20px; /* Adjust as needed */
-            left: 20px; /* Adjust as needed */
-            background-color: #111; /* Match your section background */
+            top: 20px;
+            left: 20px;
+            background-color: #111;
             padding: 0px;
             border-radius: 8px;
             box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            z-index: 100; /* Ensure it's above other content */
+            z-index: 100;
         }
         .save-load-section {
-            display: none; /* Initially hidden */
+            display: none;
         }
         @media (max-width: 1200px) {
-            /* On narrow screens the fixed panel would sit on top of the
-               title; let it flow above the form instead. */
             .save-load-section-container {
                 position: static;
                 width: fit-content;
@@ -530,24 +522,22 @@
         }
         .errorlist {
             color: red;
-            display: flex; /* Enable flexbox for centering */
-            justify-content: center; /* Center horizontally */
-            align-items: center; /* Center vertically (if needed) */
-            list-style: none; /* Remove bullet points if it's a list */
-            padding: 0; /* Remove default padding */
-            margin: 10px auto; /* Center the list itself, add some top/bottom margin */
-            width: fit-content; /* Make the width fit the content */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            list-style: none;
+            padding: 0;
+            margin: 10px auto;
+            width: fit-content;
         }
-
         .errorlist li {
-            margin: 5px; /* Add some spacing between list items */
+            margin: 5px;
         }
         @keyframes blink {
             0% { opacity: 1; }
             50% { opacity: 0.5; }
             100% { opacity: 1; }
         }
-
         .help-text {
             color: #ffd700;
             font-style: italic;
@@ -557,14 +547,12 @@
             display: inline-block;
             margin-left: 10px;
         }
-
         .password-requirement {
-            display: none; /* Hidden by default */
+            display: none;
             color: orange;
             font-size: 0.9em;
             margin-top: 5px;
         }
-
         .sponsor-button {
             display: inline-flex;
             align-items: center;
@@ -581,14 +569,12 @@
             border: 2px solid rgba(255, 255, 255, 0.1);
             text-transform: uppercase;
         }
-
         .sponsor-button:hover {
             transform: translateY(-2px);
             box-shadow: 0 8px 25px rgba(0, 69, 124, 0.3);
             background: linear-gradient(135deg, #005AA7 0%, #0095EA 100%);
             border-color: rgba(255, 255, 255, 0.2);
         }
-
         .sponsor-button i {
             margin-right: 12px;
             font-size: 20px;
@@ -603,7 +589,6 @@
             justify-content: center;
             transition: all 0.3s ease;
         }
-
         .sponsor-button:hover i {
             transform: rotate(360deg);
             color: #0095EA;
@@ -611,15 +596,15 @@
       </style>
 </head>
 <body>
-    <h1><i class="fas fa-cogs"></i> RustDesk Custom Client Builder</h1>
+    <h1><i class="fas fa-cogs"></i> RustDesk 自定义客户端构建器</h1>
     <form id="myForm" action="/generator" method="post" enctype="multipart/form-data">
         <div class="save-load-section-container">
             <div class="section">
-                <h2 id="saveLoadTitle">Save/Load Configuration <i class="fas fa-chevron-down"></i></h2>  
+                <h2 id="saveLoadTitle">保存/加载配置 <i class="fas fa-chevron-down"></i></h2>  
                 <div class="save-load-section">  
-                    <button type="button" onclick="saveFormData()">Save Configuration</button>
+                    <button type="button" onclick="saveFormData()">保存配置</button>
                     <input type="file" id="fileInput" style="display:none;" accept=".json">
-                    <button type="button" onclick="loadFormData()">Load Configuration</button>
+                    <button type="button" onclick="loadFormData()">加载配置</button>
                 </div>
             </div>
         </div>
@@ -631,7 +616,7 @@
             </ul>
         {% endif %}
         <div class="platform">
-            <h2><i class="fas fa-desktop"></i> Select Platform</h2>
+            <h2><i class="fas fa-desktop"></i> 选择平台</h2>
                 <div class="platform-icons">
                     <span class="fa-stack fa-lg">
                         <i class="fab fa-windows  fa-stack-2x platform-icon active" data-platform="windows"></i>
@@ -646,201 +631,198 @@
                     <i class="fab fa-apple platform-icon" data-platform="macos"></i>
                 </div>
                 <select name="platform" id="id_platform">
-                    <option value="windows" selected>Windows 64Bit</option>
-                    <option value="windows-x86">Windows 32Bit</option>
+                    <option value="windows" selected>Windows 64 位</option>
+                    <option value="windows-x86">Windows 32 位</option>
                     <option value="linux">Linux</option>
                     <option value="android">Android</option>
                     <option value="macos">macOS</option>
                 </select>
-                <label for="{{ form.version.id_for_label }}">Rustdesk Version:</label>
+                <label for="{{ form.version.id_for_label }}">RustDesk 版本：</label>
                 {{ form.version }}
                 {% if form.version.help_text %}
                     <span class="help-text">{{ form.version.help_text }}</span>
                 {% endif %}
                 <div class="help-text">{{ form.version.help_text }}</div>
-                <label for="{{ form.delayFix.id_for_label }}">{{ form.delayFix }} Fix connection delay when using third-party API</label>
+                <label for="{{ form.delayFix.id_for_label }}">{{ form.delayFix }} 使用第三方 API 时修复连接延迟</label>
             </div>
         </div>
         <div class="sections">
             <div class="section">
-                <h2><i class="fas fa-sliders-h"></i> General</h2>
-                    <label for="{{ form.exename.id_for_label }}">Name of the configuration (used for the downloaded file names; no spaces or special characters, English characters only):</label>
+                <h2><i class="fas fa-sliders-h"></i> 常规</h2>
+                    <label for="{{ form.exename.id_for_label }}">配置名称（用于下载的文件名；不能有空格或特殊字符，仅限英文字符）：</label>
                     {{ form.exename }}<span id="filenameError" class="error"></span><br><br>
-                    <label for="{{ form.appname.id_for_label }}">Custom Application Name (shown in the app, under the icon and in the Android installer; leave blank to keep RustDesk):</label>
+                    <label for="{{ form.appname.id_for_label }}">自定义应用名称（显示在应用图标下方和 Android 安装器中；留空则保留 RustDesk）：</label>
                     {{ form.appname }}<br><br>
-                    <label for="{{ form.direction.id_for_label }}">Connection Type:</label>
+                    <label for="{{ form.direction.id_for_label }}">连接类型：</label>
                     {{ form.direction }}<br><br>
-                    <label for="{{ form.installation.id_for_label }}">Disable Installation:</label>
+                    <label for="{{ form.installation.id_for_label }}">禁用安装：</label>
                     {{ form.installation }}<br><br>
-                    <label for="{{ form.settings.id_for_label }}">Disable Settings:</label>
+                    <label for="{{ form.settings.id_for_label }}">禁用设置：</label>
                     {{ form.settings }}<br><br>
-                    <label for="{{ form.androidappid.id_for_label }}">Custom Android App ID (installed identity; leave blank to use com.carriez.flutter_hbb):</label>
+                    <label for="{{ form.androidappid.id_for_label }}">自定义 Android 应用 ID（安装标识；留空则使用 com.carriez.flutter_hbb）：</label>
                     {{ form.androidappid }}<br><br>
             </div>
 
             <div class="section">
-                <h2><i class="fas fa-server"></i> Custom Server</h2>
-                    <label for="{{ form.serverIP.id_for_label }}">Host:</label>
+                <h2><i class="fas fa-server"></i> 自定义服务器</h2>
+                    <label for="{{ form.serverIP.id_for_label }}">主机：</label>
                     {{ form.serverIP }}<br><br>
-                    <label for="{{ form.serverPort.id_for_label }}">Port:</label>
+                    <label for="{{ form.serverPort.id_for_label }}">端口：</label>
                     {{ form.serverPort }}<br><br>
-                    <label for="{{ form.key.id_for_label }}">Key:</label>
+                    <label for="{{ form.key.id_for_label }}">密钥：</label>
                     {{ form.key }}<br><br>
-                    <label for="{{ form.apiServer.id_for_label }}">API:</label>
+                    <label for="{{ form.apiServer.id_for_label }}">API：</label>
                     {{ form.apiServer }}<br><br>
-                    <label for="{{ form.urlLink.id_for_label }}">Custom URL for links (replaces https://rustdesk.com):</label>
+                    <label for="{{ form.urlLink.id_for_label }}">自定义链接 URL（替换 https://rustdesk.com）：</label>
                     {{ form.urlLink }}<br><br>
-                    <label for="{{ form.downloadLink.id_for_label }}">Custom URL for downloading updates (replaces https://rustdesk.com/download):</label>
+                    <label for="{{ form.downloadLink.id_for_label }}">自定义更新下载 URL（替换 https://rustdesk.com/download）：</label>
                     {{ form.downloadLink }}<br><br>
-                    <label for="{{ form.compname.id_for_label }}">Company name for copyright (replaces Purslane Tech Pte. Ltd.):</label>
+                    <label for="{{ form.compname.id_for_label }}">版权公司名称（替换 Purslane Tech Pte. Ltd.）：</label>
                     {{ form.compname }}<br><br>
             </div>
 
             <div class="section">
-                <h2><i class="fas fa-shield-alt"></i> Security</h2>
-                    <label for="{{ form.passApproveMode.id_for_label }}">Password Approve mode:</label>
+                <h2><i class="fas fa-shield-alt"></i> 安全</h2>
+                    <label for="{{ form.passApproveMode.id_for_label }}">密码批准模式：</label>
                     {{ form.passApproveMode }}<br><br>
-                    <label for="{{ form.verificationMethod.id_for_label }}">Password verification method:</label>
+                    <label for="{{ form.verificationMethod.id_for_label }}">密码验证方式：</label>
                     {{ form.verificationMethod }}<br><br>
-                    <div id="passwordRequirement" class="password-requirement">To use the hide connection window feature, please set a permanent password and select "Use permanent password only". This also forces password approval mode.</div>
-                    <label for="{{ form.permanentPassword.id_for_label }}">Set Permanent Password:</label>
-                    {{ form.permanentPassword }} *The baked password is always accepted, even if the client already has a saved password.<br><br>
+                    <div id="passwordRequirement" class="password-requirement">要使用隐藏连接窗口功能，请设置一个永久密码，并选择“仅使用永久密码”。这也会强制启用密码批准模式。</div>
+                    <label for="{{ form.permanentPassword.id_for_label }}">设置永久密码：</label>
+                    {{ form.permanentPassword }} *烧录的密码始终会被接受，即使客户端已经保存了密码。<br><br>
                     
                     
-                    <label for="{{ form.denyLan.id_for_label }}">{{ form.denyLan }} Deny LAN discovery</label><br>
+                    <label for="{{ form.denyLan.id_for_label }}">{{ form.denyLan }} 禁止局域网发现</label><br>
                     
-                    <label for="{{ form.enableDirectIP.id_for_label }}">{{ form.enableDirectIP }} Enable direct IP access</label><br>
+                    <label for="{{ form.enableDirectIP.id_for_label }}">{{ form.enableDirectIP }} 启用直接 IP 访问</label><br>
                     
-                    <label for="{{ form.autoClose.id_for_label }}">{{ form.autoClose }} Automatically close incoming sessions on user inactivity</label><br>
+                    <label for="{{ form.autoClose.id_for_label }}">{{ form.autoClose }} 用户无活动时自动关闭传入会话</label><br>
 
-                    <label for="{{ form.hidecm.id_for_label }}">{{ form.hidecm }} Allow hiding the connection window from remote screen.</label><br>
+                    <label for="{{ form.hidecm.id_for_label }}">{{ form.hidecm }} 允许从远程屏幕隐藏连接窗口。</label><br>
             </div>
         
             <div class="section">
-                <h2><i class="fas fa-lock"></i> Permissions</h2>
-                    The following permissions are enforced (override) and cannot be changed by the client. This is required so they also apply to machines that already have saved settings.<br>
-                    <label for="{{ form.permissionsType.id_for_label }}">Permission type:</label>
+                <h2><i class="fas fa-lock"></i> 权限</h2>
+                    以下权限被强制（覆盖）且客户端无法更改。这是为了确保它们也应用于已保存设置的机器。<br>
+                    <label for="{{ form.permissionsType.id_for_label }}">权限类型：</label>
                     {{ form.permissionsType }}<br><br>
                     <div class="checkbox-group">
-                        <label for="{{ form.enableKeyboard.id_for_label }}">{{ form.enableKeyboard }} Enable keyboard/mouse</label>
-                        <label for="{{ form.enableClipboard.id_for_label }}">{{ form.enableClipboard }} Enable clipboard</label>
-                        <label for="{{ form.enableFileTransfer.id_for_label }}">{{ form.enableFileTransfer }} Enable file transfer</label>
-                        <label for="{{ form.enableAudio.id_for_label }}">{{ form.enableAudio }} Enable audio</label>
-                        <label for="{{ form.enableTCP.id_for_label }}">{{ form.enableTCP }} Enable TCP tunneling</label>
-                        <label for="{{ form.enableRemoteRestart.id_for_label }}">{{ form.enableRemoteRestart }} Enable remote restart</label>
-                        <label for="{{ form.enableRecording.id_for_label }}">{{ form.enableRecording }} Enable recording session</label>
-                        <label for="{{ form.enableBlockingInput.id_for_label }}">{{ form.enableBlockingInput }} Enable blocking user input</label>
-                        <label for="{{ form.enableRemoteModi.id_for_label }}">{{ form.enableRemoteModi }} Enable remote configuration modification</label>
-                        <label for="{{ form.enablePrinter.id_for_label }}">{{ form.enablePrinter }} Enable remote printer</label>
-                        <label for="{{ form.enableCamera.id_for_label }}">{{ form.enableCamera }} Enable remote camera</label>
-                        <label for="{{ form.enableTerminal.id_for_label }}">{{ form.enableTerminal }} Enable remote terminal</label>
+                        <label for="{{ form.enableKeyboard.id_for_label }}">{{ form.enableKeyboard }} 启用键盘/鼠标</label>
+                        <label for="{{ form.enableClipboard.id_for_label }}">{{ form.enableClipboard }} 启用剪贴板</label>
+                        <label for="{{ form.enableFileTransfer.id_for_label }}">{{ form.enableFileTransfer }} 启用文件传输</label>
+                        <label for="{{ form.enableAudio.id_for_label }}">{{ form.enableAudio }} 启用音频</label>
+                        <label for="{{ form.enableTCP.id_for_label }}">{{ form.enableTCP }} 启用 TCP 隧道</label>
+                        <label for="{{ form.enableRemoteRestart.id_for_label }}">{{ form.enableRemoteRestart }} 启用远程重启</label>
+                        <label for="{{ form.enableRecording.id_for_label }}">{{ form.enableRecording }} 启用会话录制</label>
+                        <label for="{{ form.enableBlockingInput.id_for_label }}">{{ form.enableBlockingInput }} 启用阻止用户输入</label>
+                        <label for="{{ form.enableRemoteModi.id_for_label }}">{{ form.enableRemoteModi }} 启用远程配置修改</label>
+                        <label for="{{ form.enablePrinter.id_for_label }}">{{ form.enablePrinter }} 启用远程打印机</label>
+                        <label for="{{ form.enableCamera.id_for_label }}">{{ form.enableCamera }} 启用远程摄像头</label>
+                        <label for="{{ form.enableTerminal.id_for_label }}">{{ form.enableTerminal }} 启用远程终端</label>
                     </div><br>
-                <h2><i class="fas fa-code"></i> Code Changes</h2>
-                    <label for="{{ form.xOffline.id_for_label }}">{{ form.xOffline }} Display an X for offline devices in the addressbook.</label><br>
-                    <label for="{{ form.removeNewVersionNotif.id_for_label }}">{{ form.removeNewVersionNotif }} Remove notification for new versions.</label><br>
+                <h2><i class="fas fa-code"></i> 代码修改</h2>
+                    <label for="{{ form.xOffline.id_for_label }}">{{ form.xOffline }} 在地址簿中为离线设备显示 X。</label><br>
+                    <label for="{{ form.removeNewVersionNotif.id_for_label }}">{{ form.removeNewVersionNotif }} 移除新版本通知。</label><br>
             </div>
 
             <div class="section section--wide">
-                <h2><i class="fas fa-paint-brush"></i> Visual</h2>
+                <h2><i class="fas fa-paint-brush"></i> 外观</h2>
                     {{ form.iconbase64.as_hidden }}
                     {{ form.logobase64.as_hidden }}
                     {{ form.privacybase64.as_hidden }}
                     <div class="visual-grid">
                         <div class="visual-pane">
-                            <h3><i class="fas fa-image"></i> Branding</h3>
-                            <label for="{{ form.iconfile.id_for_label }}">Custom App Icon (in .png format)</label>
+                            <h3><i class="fas fa-image"></i> 品牌定制</h3>
+                            <label for="{{ form.iconfile.id_for_label }}">自定义应用图标（.png 格式）</label>
                             {{ form.iconfile }}<br><br>
-                            <!-- <input type="file" name="iconfile" id="iconfile" accept="image/png"> -->
                             <div id="icon-preview"></div><br><br>
-                            <label for="{{ form.logofile.id_for_label }}">Custom App Logo (in .png format)</label>
+                            <label for="{{ form.logofile.id_for_label }}">自定义应用 Logo（.png 格式）</label>
                             {{ form.logofile }}<br><br>
-                            <!-- <input type="file" name="logofile" id="logofile" accept="image/png"> -->
                             <div id="logo-preview"></div><br><br>
-                            <label for="{{ form.privacyfile.id_for_label }}">Custom Privacy Screen (in .png format)</label>
+                            <label for="{{ form.privacyfile.id_for_label }}">自定义隐私屏幕（.png 格式）</label>
                             {{ form.privacyfile }}<br><br>
-                            <!-- <input type="file" name="iconfile" id="iconfile" accept="image/png"> -->
                             <div id="privacy-preview"></div><br><br>
                         </div>
                         <div class="visual-pane">
-                            <h3><i class="fas fa-palette"></i> Theme</h3>
-                            <label for="{{ form.theme.id_for_label }}">Theme:</label>
-                            {{ form.theme }} {{ form.themeDorO }} *Default sets the theme but allows the client to change it, Override sets the theme permanently.<br><br>
-                            <label>Theme colors <span class="hint">(optional; blank keeps the stock RustDesk color. Flutter clients only &mdash; not the 32-bit Windows/Sciter build.)</span></label>
+                            <h3><i class="fas fa-palette"></i> 主题</h3>
+                            <label for="{{ form.theme.id_for_label }}">主题：</label>
+                            {{ form.theme }} {{ form.themeDorO }} *默认设置会应用主题但允许客户端更改，覆盖则永久设置主题。<br><br>
+                            <label>主题颜色 <span class="hint">（可选；留空则保留 RustDesk 默认颜色。仅限 Flutter 客户端 —— 不适用于 32位 Windows/Sciter 构建。）</span></label>
                             <div class="theme-colors">
                                 <div class="theme-color">
-                                    <label for="{{ form.themeColor.id_for_label }}">Accent</label>
+                                    <label for="{{ form.themeColor.id_for_label }}">强调色</label>
                                     <input type="color" value="#0071ff" data-color-for="{{ form.themeColor.id_for_label }}">
                                     {{ form.themeColor }}
                                 </div>
                                 <div class="theme-color">
-                                    <label for="{{ form.themeSurfaceLight.id_for_label }}">Light surface</label>
+                                    <label for="{{ form.themeSurfaceLight.id_for_label }}">浅色表面</label>
                                     <input type="color" value="#efeff2" data-color-for="{{ form.themeSurfaceLight.id_for_label }}">
                                     {{ form.themeSurfaceLight }}
                                 </div>
                                 <div class="theme-color">
-                                    <label for="{{ form.themeSurfaceDark.id_for_label }}">Dark surface</label>
+                                    <label for="{{ form.themeSurfaceDark.id_for_label }}">深色表面</label>
                                     <input type="color" value="#18191e" data-color-for="{{ form.themeSurfaceDark.id_for_label }}">
                                     {{ form.themeSurfaceDark }}
                                 </div>
                                 <div class="theme-color">
-                                    <label for="{{ form.themeMeColor.id_for_label }}">ID / &ldquo;me&rdquo;</label>
+                                    <label for="{{ form.themeMeColor.id_for_label }}">ID / “我的”</label>
                                     <input type="color" value="#21790b" data-color-for="{{ form.themeMeColor.id_for_label }}">
                                     {{ form.themeMeColor }}
                                 </div>
                             </div>
                         </div>
                         <div class="visual-pane">
-                            <h3><i class="fas fa-eye"></i> Client preview</h3>
+                            <h3><i class="fas fa-eye"></i> 客户端预览</h3>
                             <div class="theme-live">
                                 <div class="theme-live-bar">
-                                    <button type="button" data-tp-mode="light">light</button>
-                                    <button type="button" data-tp-mode="dark">dark</button>
+                                    <button type="button" data-tp-mode="light">浅色</button>
+                                    <button type="button" data-tp-mode="dark">深色</button>
                                 </div>
                                 <div class="theme-live-window" id="theme-live" data-mode="dark">
                                     <div class="tp-title">
                                         <span class="tp-dot"></span>
-                                        <span id="tp-app">App</span>
+                                        <span id="tp-app">应用</span>
                                     </div>
                                     <div class="tp-body">
                                         <div class="tp-card">
                                             <div class="tp-id">1 234 567</div>
-                                            <div class="tp-sub">ready to connect</div>
-                                            <button type="button" class="tp-btn">Connect</button>
+                                            <div class="tp-sub">准备连接</div>
+                                            <button type="button" class="tp-btn">连接</button>
                                         </div>
                                     </div>
                                 </div>
-                                <p class="theme-live-hint">Approximate preview. The selected colors are compiled into the client at build time.</p>
+                                <p class="theme-live-hint">大致预览。选中的颜色将在构建时编译到客户端中。</p>
                             </div>
                         </div>
                     </div>
             </div>
 
             <div class="section section--wide" id="advanced-settings">
-                <h2><i class="fas fa-cog"></i> Other &amp; advanced settings</h2>
-                    <label for="{{ form.removeWallpaper.id_for_label }}">{{ form.removeWallpaper }} Remove wallpaper during incoming sessions</label><br>
+                <h2><i class="fas fa-cog"></i> 其他 &amp; 高级设置</h2>
+                    <label for="{{ form.removeWallpaper.id_for_label }}">{{ form.removeWallpaper }} 在传入会话期间移除壁纸</label><br>
                     <p class="theme-live-hint">
-                        Official RustDesk <code>key=value</code> lines.
-                        <strong>Default</strong> = first-run value, the user can still change it if Settings stay allowed.
-                        <strong>Override</strong> = locked.
-                        Search or click a key to insert a ready line, then edit its value in the box.
-                        Keys already set by the form above are tagged.
-                        <a href="https://rustdesk.com/docs/en/self-host/client-configuration/advanced-settings/" target="_blank" rel="noopener">Full docs</a>
+                        官方 RustDesk <code>key=value</code> 格式行。
+                        <strong>默认</strong> = 首次运行值，如果允许保留设置，用户仍可更改。
+                        <strong>覆盖</strong> = 锁定。
+                        搜索或点击键名插入一行就绪的配置，然后在框中编辑其值。
+                        上方表单已设置的键会带有标记。
+                        <a href="https://rustdesk.com/docs/zh-cn/self-host/client-configuration/advanced-settings/" target="_blank" rel="noopener">完整文档</a>
                     </p>
                     <div class="adv-toolbar">
-                        <input type="search" id="adv-search" placeholder="Search keys - tray, password, whitelist..." spellcheck="false" autocomplete="off" aria-label="Search advanced settings keys">
-                        <div class="adv-filters" role="group" aria-label="Filter advanced settings keys">
-                            <button type="button" class="is-on" data-adv-filter="all">All</button>
-                            <button type="button" data-adv-filter="useful">Suggested</button>
-                            <button type="button" data-adv-filter="owned">On this form</button>
+                        <input type="search" id="adv-search" placeholder="搜索配置键 - 托盘、密码、白名单..." spellcheck="false" autocomplete="off" aria-label="搜索高级设置键">
+                        <div class="adv-filters" role="group" aria-label="筛选高级设置键">
+                            <button type="button" class="is-on" data-adv-filter="all">全部</button>
+                            <button type="button" data-adv-filter="useful">推荐</button>
+                            <button type="button" data-adv-filter="owned">当前表单</button>
                         </div>
                     </div>
                     <p class="adv-note" id="adv-note" aria-live="polite"></p>
                     <div class="adv-wrap">
-                        <div class="adv-catalog" id="adv-list" role="list" aria-label="RustDesk advanced settings keys"></div>
+                        <div class="adv-catalog" id="adv-list" role="list" aria-label="RustDesk 高级设置键"></div>
                         <div class="adv-boxes">
-                            <label for="{{ form.defaultManual.id_for_label }}">Default settings</label>
+                            <label for="{{ form.defaultManual.id_for_label }}">默认设置</label>
                             {{ form.defaultManual }}
-                            <label for="{{ form.overrideManual.id_for_label }}">Override settings <span class="hint">(locked, highest priority)</span></label>
+                            <label for="{{ form.overrideManual.id_for_label }}">覆盖设置 <span class="hint">（锁定，最高优先级）</span></label>
                             {{ form.overrideManual }}
                         </div>
                     </div>
@@ -848,7 +830,7 @@
         </div>
         <div class="platform">
             <div class="section">
-                <button type="submit"><i class="fas fa-rocket"></i> Generate Custom Client</button>
+                <button type="submit"><i class="fas fa-rocket"></i> 生成自定义客户端</button>
             </div>
         </div>
         <div style="text-align: center; margin: 30px 0;">
@@ -856,7 +838,7 @@
             target="_blank" 
             class="sponsor-button">
                 <i class="fab fa-github"></i>
-                Source Code on Github
+                GitHub 上的源代码
             </a>
         </div>
         <div style="text-align: center; margin: 30px 0;">
@@ -864,7 +846,7 @@
             target="_blank" 
             class="sponsor-button">
                 <i class="fab fa-github"></i>
-                Donate
+                捐赠
             </a>
         </div>
     </form>
@@ -887,9 +869,6 @@
             previewImage(event.target, 'privacy-preview');
         });
 
-        // Keep each native color picker and its hex text field in sync. Only
-        // the text field is submitted, so leaving a field blank still means
-        // "stock RustDesk color" even though a picker always has a value.
         function syncThemeColorFromText(picker) {
             const text = document.getElementById(picker.dataset.colorFor);
             if (!text) return;
@@ -897,14 +876,10 @@
             if (match) {
                 picker.value = '#' + match[1].toLowerCase();
             } else if (!text.value.trim()) {
-                // Empty = stock; show the stock swatch again.
                 picker.value = picker.defaultValue;
             }
         }
 
-        // Live client preview, modeled on DVForge's Theme panel. Blank fields
-        // fall back to the stock RustDesk colors, and the Connect button uses
-        // the same contrast adjustment themeColors.py bakes into the build.
         const THEME_PREVIEW_DEFAULTS = {
             themeColor: '#0071FF',
             themeSurfaceLight: '#EFEFF2',
@@ -969,13 +944,11 @@
             win.style.setProperty('--tp-accent-halo', `rgba(${r}, ${g}, ${b}, 0.25)`);
             win.style.setProperty('--tp-btn', contrastOn(accent, surface));
             win.style.setProperty('--tp-me', themePreviewHex('themeMeColor'));
-            // The compiled title bar is white in light mode and stock chrome
-            // in dark mode, regardless of the surface color.
             win.style.setProperty('--tp-title', mode === 'light' ? '#FFFFFF' : '#18191E');
 
             const app = document.getElementById('id_appname');
             const appLabel = document.getElementById('tp-app');
-            if (appLabel) appLabel.textContent = ((app && app.value) || '').trim() || 'App';
+            if (appLabel) appLabel.textContent = ((app && app.value) || '').trim() || '应用';
 
             document.querySelectorAll('.theme-live-bar button[data-tp-mode]').forEach(function(btn) {
                 btn.classList.toggle('is-on', btn.dataset.tpMode === mode);
@@ -1095,7 +1068,7 @@
                 enableRemoteModi.disabled = true;
                 enablePrinter.disabled = true;
                 enableCamera.disabled = true;
-                enableTerminal.disable = true;
+                enableTerminal.disabled = true;
             } else if (this.value === 'view') {
                 enableKeyboard.checked = false;
                 enableClipboard.checked = false;
@@ -1121,7 +1094,7 @@
                 enableRemoteModi.disabled = true;
                 enablePrinter.disabled = true;
                 enableCamera.disabled = true;
-                enableTerminal.disable = true;
+                enableTerminal.disabled = true;
             } else if (this.value === 'custom') {
                 enableKeyboard.disabled = false;
                 enableClipboard.disabled = false;
@@ -1142,7 +1115,7 @@
                 var reader = new FileReader();
                 reader.onload = function(e) {
                     var img = document.createElement('img');
-                    img.src = e.target.result;   
+                    img.src = e.target.result;   
                     img.style.maxWidth = '300px';
                     img.style.maxHeight = '60px';
                     document.getElementById(previewContainerId).innerHTML = '';
@@ -1169,50 +1142,44 @@
         async function saveFormData() {
             const filename = document.getElementById("{{ form.exename.id_for_label }}").value;
             if (!filename) {
-                document.getElementById("filenameError").textContent = "Filename is required.";
+                document.getElementById("filenameError").textContent = "文件名为必填项。";
                 return;
             } else {
                 document.getElementById("filenameError").textContent = "";
             }
 
             const formData = {};
-            const form = document.getElementById("myForm"); // Get the form element
+            const form = document.getElementById("myForm");
 
-            // 1. Use FormData for robust data collection (handles most input types):
-            const formDataObj = new FormData(form);  // Create a FormData object
+            const formDataObj = new FormData(form);
 
             formDataObj.forEach((value, key) => {
-                // File objects stringify to {} and poison saved configs;
-                // fresh uploads are read as base64 separately below.
                 if (value instanceof File) {
                     return;
                 }
-                formData[key] = value; // Add each key/value pair to the formData object.
+                formData[key] = value;
             });
 
-            // 2. Handle select elements separately (more reliable):
             const selectElements = form.querySelectorAll('select');
             selectElements.forEach(select => {
                 formData[select.name] = select.value;
             });
 
-            // 3. Handle checkboxes and radio buttons (important!):
             const checkboxRadioElements = form.querySelectorAll('input[type="checkbox"], input[type="radio"]');
             checkboxRadioElements.forEach(input => {
-                if (input.name) { //only add to form data if it has a name
+                if (input.name) {
                     if (input.checked) {
                         formData[input.name] = input.value;
-                    } else if (!formData.hasOwnProperty(input.name) && input.type === 'checkbox') { //if it's a checkbox and it's not checked, add it as false
+                    } else if (!formData.hasOwnProperty(input.name) && input.type === 'checkbox') {
                         formData[input.name] = false;
                     }
                 }
             });
 
-            // 4. Handle icon and logo
             const iconPreview = document.getElementById('icon-preview');
             if (iconPreview.firstChild && iconPreview.firstChild.src.startsWith('data:image/png;base64')) {
-                formData.iconfile = iconPreview.firstChild.src;  // Use existing base64
-            } else { //if it's a file upload
+                formData.iconfile = iconPreview.firstChild.src;
+            } else {
                 const iconFile = document.getElementById("{{ form.iconfile.id_for_label }}").files[0];
                 if (iconFile) {
                     formData.iconfile = await readFileAsBase64(iconFile);
@@ -1221,8 +1188,8 @@
 
             const logoPreview = document.getElementById('logo-preview');
             if (logoPreview.firstChild && logoPreview.firstChild.src.startsWith('data:image/png;base64')) {
-                formData.logofile = logoPreview.firstChild.src; // Use existing base64
-            } else { //if it's a file upload
+                formData.logofile = logoPreview.firstChild.src;
+            } else {
                 const logoFile = document.getElementById("{{ form.logofile.id_for_label }}").files[0];
                 if (logoFile) {
                     formData.logofile = await readFileAsBase64(logoFile);
@@ -1231,15 +1198,14 @@
 
             const privacyPreview = document.getElementById('privacy-preview');
             if (privacyPreview.firstChild && privacyPreview.firstChild.src.startsWith('data:image/png;base64')) {
-                formData.privacyfile = privacyPreview.firstChild.src; // Use existing base64
-            } else { //if it's a file upload
+                formData.privacyfile = privacyPreview.firstChild.src;
+            } else {
                 const privacyFile = document.getElementById("{{ form.privacyfile.id_for_label }}").files[0];
                 if (privacyFile) {
                     formData.privacyfile = await readFileAsBase64(privacyFile);
                 }
             }
 
-            // Carry over unknown fields from the loaded config (see loadFormData).
             for (const k in carriedUnknownFields) {
                 if (!formData.hasOwnProperty(k)) {
                     formData[k] = carriedUnknownFields[k];
@@ -1268,10 +1234,6 @@
             });
         }
 
-
-        // Keys from a loaded config that have no matching form field are
-        // carried over verbatim on save (e.g. cycleMonitor from another
-        // form version) instead of being silently dropped.
         let carriedUnknownFields = {};
 
         function showLoadWarnings(keys) {
@@ -1289,7 +1251,7 @@
                 const form = document.getElementById('myForm');
                 form.parentNode.insertBefore(banner, form);
             }
-            banner.textContent = 'Warning: ignored invalid (non-text) values for: ' + keys.join(', ') + '. They were dropped.';
+            banner.textContent = '警告：已忽略以下项的非文本无效值：' + keys.join(', ') + '。它们已被丢弃。';
         }
 
         function loadFormData() {
@@ -1306,14 +1268,10 @@
                             carriedUnknownFields = {};
                             const skippedKeys = [];
                             for (const key in formData) {
-                                // More robust selector: checks for name OR id
                                 const elements = document.querySelectorAll(`[name="${key}"], [id="${key}"]`);
 
-                                if (elements.length > 0) { // Check if any element(s) exist
-                                    elements.forEach(element => { // Loop through all matching elements (important for radios)
-                                        // Skip fossil values from old saves: objects (e.g. File
-                                        // serialized as {}) coerce to "[object Object]" on
-                                        // assignment, and that literal string is never legit.
+                                if (elements.length > 0) {
+                                    elements.forEach(element => {
                                         if ((typeof formData[key] === 'object' && formData[key] !== null) ||
                                             formData[key] === '[object Object]') {
                                             console.warn('loadFormData: ignoring invalid value for key "' + key + '"');
@@ -1323,10 +1281,10 @@
                                             return;
                                         }
                                         if (element.type === 'radio') {
-                                            if (element.value === String(formData[key])) { // Compare value, crucial for radios
+                                            if (element.value === String(formData[key])) {
                                                 element.checked = true;
                                             } else {
-                                                element.checked = false; // Uncheck others in the group
+                                                element.checked = false;
                                             }
                                         } else if (element.type === 'checkbox') {
                                             element.checked = formData[key];
@@ -1334,7 +1292,6 @@
                                             element.value = formData[key];
                                         }
 
-                                        // Handle image previews (as before)
                                         if (key === 'iconfile' && formData[key]) {
                                             document.getElementById('id_iconbase64').value = formData[key];
                                             document.getElementById('icon-preview').innerHTML = `<img src="${formData[key]}" style="max-width: 300px; max-height: 60px;">`;
@@ -1349,8 +1306,6 @@
                                         }
                                     });
                                 } else {
-                                    // Unknown key (e.g. from another form version): carry
-                                    // scalars over so a later save does not lose them.
                                     const v = formData[key];
                                     if (['string', 'number', 'boolean'].includes(typeof v)) {
                                         carriedUnknownFields[key] = v;
@@ -1368,18 +1323,14 @@
                             updateThemeLive();
                             renderAdvList();
                         } catch (error) {
-                            alert("Error loading data. Invalid JSON file.");
+                            alert("加载数据时出错。无效的 JSON 文件。");
                         }
                     };
                     reader.readAsText(file);
                 }
             });
         }
-        // ── Advanced settings key picker ───────────────────────────────
-        // The catalog comes from advanced_keys.py (official RustDesk docs).
-        // A row inserts "key=sample" into the Default or Override textarea,
-        // replacing any existing line for that key, where the value stays
-        // editable. The textareas remain the submitted source of truth.
+
         const ADVANCED_KEYS = (function () {
             const el = document.getElementById('advanced-keys-data');
             if (!el) return [];
@@ -1408,8 +1359,6 @@
             return (el && el.value.trim()) || '';
         }
 
-        // Version-gated keys are still listed, but marked as ignored by the
-        // selected build. Branch builds ("master") are treated as newest.
         function advVersionNewer(min) {
             if (!min) return false;
             const pin = advPin();
@@ -1434,8 +1383,6 @@
             el.classList.toggle('is-bad', !!bad);
         }
 
-        // Keys already present in either box, used for the "in default" /
-        // "in override" badges and for replacing instead of duplicating.
         function advPlacedKeys() {
             const both = { 'default': {}, 'override': {} };
             ['default', 'override'].forEach(function (which) {
@@ -1455,7 +1402,7 @@
         function advInsert(item, which) {
             const ta = advTextarea(which);
             if (!ta) return;
-            const target = which === 'override' ? 'Override' : 'Default';
+            const target = which === 'override' ? '覆盖' : '默认';
             const sample = item.sample == null ? '' : item.sample;
             const line = item.key + '=' + sample;
             const kept = [];
@@ -1466,7 +1413,6 @@
                 const eq = trimmed.indexOf('=');
                 const key = eq > 0 ? trimmed.slice(0, eq).trim() : '';
                 if (key === item.key) {
-                    // Keep the first occurrence in its place; drop duplicates.
                     if (!found) {
                         kept.push(line);
                         found = true;
@@ -1488,14 +1434,13 @@
             }
 
             if (advVersionNewer(item.min)) {
-                advNote(item.key + ' needs RustDesk ' + item.min + '. This build is '
-                    + advPin() + ' - the client will ignore it.', true);
+                advNote(item.key + ' 需要 RustDesk ' + item.min + '。当前构建为 '
+                    + advPin() + ' - 客户端将忽略此项。', true);
             } else if (item.owned) {
-                advNote(item.key + ' is already set by the ' + item.owned
-                    + ' section above. Inserting it here overwrites that value in '
-                    + target + ' settings.');
+                advNote(item.key + ' 已在上方的 ' + item.owned
+                    + ' 区域设置。在此插入将覆盖 ' + target + ' 设置中的值。');
             } else {
-                advNote(item.key + ' inserted into ' + target + ' settings.');
+                advNote(item.key + ' 已插入到 ' + target + ' 设置中。');
             }
         }
 
@@ -1536,18 +1481,18 @@
                 ].filter(Boolean).join(' ');
 
                 const badges = [];
-                if (item.useful) badges.push('<span class="adv-badge useful">suggested</span>');
+                if (item.useful) badges.push('<span class="adv-badge useful">推荐</span>');
                 if (item.owned) badges.push('<span class="adv-badge owned">' + advEsc(item.owned) + '</span>');
                 if (item.pro) badges.push('<span class="adv-badge">Pro</span>');
                 if (future) badges.push('<span class="adv-badge future">' + advEsc(item.min) + '+</span>');
-                else if (item.min) badges.push('<span class="adv-badge">since ' + advEsc(item.min) + '</span>');
-                if (where) badges.push('<span class="adv-badge placed">in ' + where + '</span>');
+                else if (item.min) badges.push('<span class="adv-badge">从 ' + advEsc(item.min) + '</span>');
+                if (where) badges.push('<span class="adv-badge placed">在 ' + where + ' 中</span>');
 
                 const values = item.values
                     ? ' <span class="adv-vals">' + advEsc(item.values) + '</span>'
                     : '';
                 const def = item.default
-                    ? ' <span class="adv-vals">&middot; default ' + advEsc(item.default) + '</span>'
+                    ? ' <span class="adv-vals">&middot; 默认 ' + advEsc(item.default) + '</span>'
                     : '';
 
                 groups.push(
@@ -1556,8 +1501,8 @@
                     + '<span class="adv-badges">' + badges.join('') + '</span>'
                     + '<span class="adv-meta">' + advEsc(item.hint) + values + def + '</span>'
                     + '<span class="adv-insert">'
-                    + '<button type="button" data-adv-into="default">Default</button>'
-                    + '<button type="button" data-adv-into="override">Override</button>'
+                    + '<button type="button" data-adv-into="default">默认</button>'
+                    + '<button type="button" data-adv-into="override">覆盖</button>'
                     + '</span></div>'
                 );
                 count++;
@@ -1565,7 +1510,7 @@
 
             host.innerHTML = count
                 ? groups.join('')
-                : '<div class="adv-empty">No keys match that search.</div>';
+                : '<div class="adv-empty">没有匹配该搜索的键。</div>';
             host.scrollTop = scrollTop;
         }
 
@@ -1574,7 +1519,6 @@
             const search = document.getElementById('adv-search');
             if (search) {
                 search.addEventListener('input', renderAdvList);
-                // Enter in a search box would otherwise submit the generator form.
                 search.addEventListener('keydown', function (e) {
                     if (e.key === 'Enter') e.preventDefault();
                 });
@@ -1607,14 +1551,13 @@
                 });
             }
 
-            // Keep the badges in step with hand edits and loaded configs.
             ['id_defaultManual', 'id_overrideManual'].forEach(function (id) {
                 const ta = document.getElementById(id);
                 if (!ta) return;
                 ta.addEventListener('input', renderAdvList);
                 ta.addEventListener('focus', function () {
-                    advNote('Editing ' + (id === 'id_overrideManual' ? 'Override' : 'Default')
-                        + ' settings. Pick a key above to insert it here.');
+                    advNote('正在编辑 ' + (id === 'id_overrideManual' ? '覆盖' : '默认')
+                        + ' 设置。在上方选择一个键来插入。');
                 });
             });
 
