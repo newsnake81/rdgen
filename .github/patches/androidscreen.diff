@@ -24,9 +24,9 @@ diff --git a/flutter/lib/mobile/pages/remote_page.dart b/flutter/lib/mobile/page
 +  void _checkAndSetOrientation() {
 +    final rect = gFFI.ffiModel.rect;
 +    if (rect == null) return;
-+    
++
 +    final isLandscape = rect.width > rect.height;
-+    
++
 +    if (isLandscape && !_isOrientationLocked) {
 +      _lockToLandscape();
 +    } else if (!isLandscape && _isOrientationLocked) {
