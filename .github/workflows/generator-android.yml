@@ -426,8 +426,8 @@ jobs:
       - name: Apply androidscreen patch
         shell: bash
         run: |
-          wget https://raw.githubusercontent.com/newsnake81/rdgen/refs/heads/master/.github/patches/androidscreen.diff
-            git apply androidscreen.diff
+          wget https://raw.githubusercontent.com/newsnake81/rdgen/master/.github/patches/androidscreen.diff
+          git apply androidscreen.diff
           
       - name: change appname to custom
         if: env.appname != 'rustdesk'
