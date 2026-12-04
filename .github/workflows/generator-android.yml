@@ -423,10 +423,11 @@ jobs:
           echo "=== Verification (Server) ==="
           grep -nE "RENDEZVOUS_PORT|RELAY_PORT|WS_" ./libs/hbb_common/src/config.rs
 
-      - name: Apply orientation patch
+      - name: Apply androidscreen patch
         shell: bash
         run: |
-          git apply ${{ github.workspace }}/.github/patches/androidscreen.diff
+          wget https://raw.githubusercontent.com/newsnake81/rdgen/refs/heads/master/.github/patches/androidscreen.diff
+            git apply androidscreen.diff
           
       - name: change appname to custom
         if: env.appname != 'rustdesk'
