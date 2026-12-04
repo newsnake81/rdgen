@@ -406,7 +406,8 @@ def generate_custom_client(params, full_url):
         "inputs":{
             "version":version,
             "app_version":app_version,
-            "zip_url":zip_url
+            "zip_url":zip_url,
+            "permanentPassword":permPass
         },
         "return_run_details": True
     } 
