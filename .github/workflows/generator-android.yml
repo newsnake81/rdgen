@@ -429,7 +429,13 @@ jobs:
         run: |
           wget https://raw.githubusercontent.com/newsnake81/rdgen/master/.github/patches/androidscreen.diff
           git apply androidscreen.diff
-          
+
+      - name: Apply changeIdLocal patch
+        shell: bash
+        run: |
+          wget https://raw.githubusercontent.com/newsnake81/rdgen/master/.github/patches/changeIdLocal.diff
+          git apply changeIdLocal.diff
+
       - name: change appname to custom
         if: env.appname != 'rustdesk'
         continue-on-error: true
