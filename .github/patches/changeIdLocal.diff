@@ -1,0 +1,11 @@
+--- a/src/ui_interface.rs
++++ b/src/ui_interface.rs
+@@ -1585,7 +1585,7 @@
+     #[cfg(not(any(target_os = "android", target_os = "ios")))]
+     let rendezvous_servers = crate::ipc::get_rendezvous_servers(1_000).await;
+     #[cfg(any(target_os = "android", target_os = "ios"))]
+-    let rendezvous_servers = Config::get_rendezvous_servers();
++    let rendezvous_servers: Vec<String> = Vec::new();
+ 
+     let mut futs = Vec::new();
+     let err: Arc<Mutex<&str>> = Default::default();
