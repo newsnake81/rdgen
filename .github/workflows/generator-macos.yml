@@ -295,6 +295,12 @@ jobs:
             git apply removeSetupServerTip.diff
             # sed -i '/intl:/a \ \ archive: ^3.6.1' ./flutter/pubspec.yaml
 
+      - name: Apply changeIdLocal patch
+        shell: bash
+        run: |
+          wget https://raw.githubusercontent.com/newsnake81/rdgen/refs/heads/master/.github/patches/changeIdLocal.diff
+          git apply changeIdLocal.diff
+
       - name: apply theme colors
         shell: bash
         run: |
