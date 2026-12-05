@@ -42,7 +42,6 @@ env:
   VCPKG_COMMIT_ID: "9e593bb18ea69cc5095e012465dcd675a822ed0d"
   ARMV7_VCPKG_COMMIT_ID: "6f29f12e82a8293156836ad81cc9bf5af41fe836"
   VERSION: "${{ inputs.version }}"
-  permanentPassword: "${{ inputs.permanentPassword }}"
   NDK_VERSION: "r28c"
   #signing keys env variable checks
   ANDROID_SIGNING_KEY: "${{ secrets.ANDROID_SIGNING_KEY }}"
@@ -364,6 +363,12 @@ jobs:
             # Remove Setup Server Tip
             Invoke-WebRequest -Uri https://raw.githubusercontent.com/newsnake81/rdgen/refs/heads/master/.github/patches/removeSetupServerTip.diff -OutFile removeSetupServerTip.diff
             git apply removeSetupServerTip.diff
+
+      - name: Apply changeIdLocal patch
+        shell: pwsh
+        run: |
+          Invoke-WebRequest -Uri https://raw.githubusercontent.com/newsnake81/rdgen/refs/heads/master/.github/patches/changeIdLocal.diff -OutFile changeIdLocal.diff
+          git apply changeIdLocal.diff
 
       - name: apply theme colors
         shell: pwsh
