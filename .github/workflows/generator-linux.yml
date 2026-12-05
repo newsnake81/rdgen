@@ -705,7 +705,7 @@ jobs:
                 done
             fi
 
-            python3 ./build.py --flutter --skip-cargo
+            python3 ./build.py --flutter --no-drm --skip-cargo
             # Fail loudly if the custom config is not next to the executable.
             # RustDesk only reads custom_.txt from current_exe().parent(), and a
             # missing file silently disables every baked setting.
