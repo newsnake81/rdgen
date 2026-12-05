@@ -1291,7 +1291,7 @@ jobs:
             export VCPKG_ROOT=/opt/artifacts/vcpkg
             export DRMTAP_PREBUILT_DIR=/workspace/third_party/libdrmtap/build-pkg
             export DRMTAP_ALLOW_UNPINNED=1
-            FEATURES=$(python3 ./build.py --flutter --drm --hwcodec --unix-file-copy-paste --print-features)
+            FEATURES=$(python3 ./build.py --flutter --hwcodec --unix-file-copy-paste --print-features)
             for want in drm drm-wake; do
               case ",$FEATURES," in
                 *",$want,"*) ;;
@@ -1396,7 +1396,7 @@ jobs:
                 done
             fi
 
-            python3 ./build.py --flutter --drm --hwcodec --unix-file-copy-paste --skip-cargo
+            python3 ./build.py --flutter --hwcodec --unix-file-copy-paste --skip-cargo
             if [ "${{ env.appname }}" = "rustdesk" ]; then
               expected_dir="usr/share/rustdesk"
             else
