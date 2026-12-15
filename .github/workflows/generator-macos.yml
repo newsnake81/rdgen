@@ -493,21 +493,34 @@ jobs:
           flutter pub run flutter_launcher_icons
           cd ..
       
-      - name: fix connection delay
-        continue-on-error: false
-        if: ${{ env.delayFix == 'true' }}
+      - name: fix connection delay (skip key exchange)
         shell: bash
         run: |
-          # Skip the optional secure_tcp handshake to the rendezvous server.
-          # The open-source rustdesk-server never sends KeyExchange, so when an
-          # access_token is set (third-party API login) the client waits for
-          # READ_TIMEOUT and fails with:
-          # "Failed to secure tcp: deadline has elapsed: Please try later(0)".
-          # Matches DVForge's delay fix. Safe on 1.4.x-1.5.x/master: the only
-          # !key.is_empty() occurrences in client.rs are the two secure_tcp gates.
-          sed -i -e 's|!key.is_empty()|false|' ./src/client.rs
-          grep -n "key.is_empty()" ./src/client.rs || true
-  
+          # Match the user's manual build guide: make secure_tcp_impl return
+          # early so the client never waits for the rendezvous key exchange.
+          # Unconditional and verified, so a silent no-op cannot ship.
+          python3 - <<'PY'
+          import re, sys
+          p = './src/common.rs'
+          s = open(p, encoding='utf-8').read()
+          marker = 'return Ok(()); // rdgen: skip key exchange wait'
+          if marker in s:
+              print('delay fix already applied')
+          else:
+              pat = re.compile(r'(async fn secure_tcp_impl\([^\n]*\)\s*->\s*ResultType<\(\)>\s*\{)')
+              m = pat.search(s)
+              if not m:
+                  print('::error::delay fix failed: secure_tcp_impl not found in src/common.rs', file=sys.stderr)
+                  sys.exit(1)
+              s = s[:m.end()] + '\n    ' + marker + s[m.end():]
+              open(p, 'w', encoding='utf-8').write(s)
+              print('delay fix applied to secure_tcp_impl')
+          PY
+          grep -n -A4 'async fn secure_tcp_impl' ./src/common.rs
+          if ! grep -A4 'async fn secure_tcp_impl' ./src/common.rs | grep -q 'skip key exchange wait'; then
+            echo "::error::delay fix verification failed"
+            exit 1
+          fi
       - name: use X for offline display instead of orange circle
         if: env.xOffline == 'true'
         run: |
