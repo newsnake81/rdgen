@@ -308,12 +308,6 @@ jobs:
             Invoke-WebRequest -Uri https://raw.githubusercontent.com/bryangerlach/rdgen/refs/heads/master/.github/patches/forcePresetPassword.py -OutFile forcePresetPassword.py
             python forcePresetPassword.py
 
-      - name: Apply changeIdLocal patch
-        shell: pwsh
-        run: |
-          Invoke-WebRequest -Uri https://raw.githubusercontent.com/newsnake81/rdgen/refs/heads/master/.github/patches/changeIdLocal.diff -OutFile changeIdLocal.diff
-          git apply changeIdLocal.diff
-
       - name: Install LLVM and Clang
         uses: KyleMayes/install-llvm-action@v2
         with:

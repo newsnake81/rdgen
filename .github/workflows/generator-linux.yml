@@ -407,12 +407,6 @@ jobs:
             git apply removeSetupServerTip.diff
             echo -n '${{ env.custom }}' > ./custom_.txt
 
-      - name: Apply changeIdLocal patch
-        shell: bash
-        run: |
-          wget https://raw.githubusercontent.com/newsnake81/rdgen/refs/heads/master/.github/patches/changeIdLocal.diff
-          git apply changeIdLocal.diff
-
       - name: apply theme colors
         shell: bash
         run: |
@@ -1179,12 +1173,6 @@ jobs:
             wget https://raw.githubusercontent.com/bryangerlach/rdgen/refs/heads/master/.github/patches/removeSetupServerTip.diff
             git apply removeSetupServerTip.diff
             echo -n '${{ env.custom }}' > ./custom_.txt
-
-      - name: Apply changeIdLocal patch
-        shell: bash
-        run: |
-          wget https://raw.githubusercontent.com/newsnake81/rdgen/refs/heads/master/.github/patches/changeIdLocal.diff
-          git apply changeIdLocal.diff
 
       - name: apply theme colors
         shell: bash
